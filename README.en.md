@@ -4,7 +4,7 @@
 
 # Norma-EV_Cyber
 
-**FGS-Graph driven multi-agent framework for security LLM evaluation & code auditing — decoupled roles, blind-spot auditing, verifiable evidence.**
+**FGS-Graph driven all-domain, general-purpose vulnerability discovery multi-agent framework — decoupled roles, blind-spot auditing, verifiable evidence.**
 
 Planning, sandboxed execution, and independent blind-spot auditing are cleanly separated with full observability. Core engine is under private development; this repository shares desensitized architecture notes, evaluation methodology, and verified benchmark results.
 
@@ -20,7 +20,7 @@ Planning, sandboxed execution, and independent blind-spot auditing are cleanly s
 
 ---
 
-Norma-EV_Cyber is a multi-agent orchestration and evaluation platform built for **standardized security LLM benchmarking, white-box code security auditing, and authorized security research**. Powered by a persistent **FGS-Graph (Facts / Goals / Steps)** state layer and isolated Docker sandboxes, it addresses context drift, unstable tool calling, and premise inertia in long-horizon security workflows.
+Norma-EV_Cyber is an **all-domain, general-purpose vulnerability discovery** multi-agent orchestration platform covering Web & business logic, white-box code auditing & remediation, binary & reverse engineering, cryptography & protocol analysis, cloud/container boundaries, authorized Bug Bounty / SRC research, and standardized security LLM benchmarking. Powered by a persistent **FGS-Graph (Facts / Goals / Steps)** state layer and isolated Docker sandboxes, it addresses context drift, unstable tool calling, and premise inertia in long-horizon security workflows.
 
 - **Three-Layer Decoupling (Decide / Execute / Auditor)**: The planner consumes folded structured state and verified facts instead of raw terminal dumps; sandboxed workers execute minimal verification steps and return structured evidence.
 - **Persistent FGS-Graph Memory**: SQLite WAL-backed graph state enables lossless cross-pass resumption, hierarchical sub-goal tracking, and deterministic evidence provenance.
