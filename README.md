@@ -1,101 +1,115 @@
 <div align="center">
 
-<img src="assets/logo-mark.svg" width="84" alt="Norma-EV_Cyber logo" />
+<img src="assets/logo-mark.png" width="84" alt="Norma-EV_Cyber logo" />
 
 # Norma-EV_Cyber
 
-**结构化状态图谱驱动的全领域通用漏洞挖掘多智能体框架 —— 三层解耦、盲点审计、证据闭环。**
+**面向全领域长链路漏洞挖掘的多智能体编排与评测平台 —— 全自主闭卷、证据闭环、私有化部署。**
 
-调度规划、隔离执行与独立盲点审计完全分离，所有结论绑定可追溯实证。核心源码私有研发中，本仓库公开脱敏架构说明、评测方法论与实测基准数据。
+核心编排引擎与知识库体系私有研发中。本仓库仅公开经验证的基准评测实绩、能力边界说明与通用安全大模型评测方法论。
 
-![Stack](https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2024%20%7C%20Docker-38BDF8)
-![Architecture](https://img.shields.io/badge/arch-FGS--Graph%20%2B%20BlindSpot%20Auditor-10B981)
-![Access](https://img.shields.io/badge/core-Private%20%7C%20Docs%20Public-FB7185)
+![Platform](https://img.shields.io/badge/platform-All--Domain%20Security%20Agent-0284C7)
+![TSecBench v1](https://img.shields.io/badge/TSecBench%20v1-97.14%20%2F%20100%20(62%2F63)-059669)
+![Deployment](https://img.shields.io/badge/deployment-Private%20%26%20Air--Gap%20Ready-09090B)
+![Source](https://img.shields.io/badge/source-Engine%20Private%20%7C%20Eval%20Public-E11D48)
 
 **简体中文** · [English](README.en.md)
 
-[基准跑分](#基准跑分) · [工作原理](#工作原理) · [源码审计与合规研究](#源码安全审计与合规研究) · [评测方法论](docs/eval-methodology.md) · [合规边界](#合规与授权边界)
+[基准实绩](#基准评测实绩) · [能力边界](#平台能力边界黑盒特性) · [源码审计与合规研究](#源码安全审计与合规研究) · [通用评测方法论](docs/eval-methodology.md) · [合规边界](#合规与授权边界)
 
 </div>
 
 ---
 
-Norma-EV_Cyber 是面向**全领域通用漏洞挖掘**的自研多智能体编排平台，覆盖 Web 与业务逻辑、白盒源码安全审计与修复、二进制与逆向分析、密码与协议分析、云原生与容器边界、合规 Bug Bounty / SRC 研究及安全大模型基准评测等全栈安全场景。针对传统单轮对话与扁平循环 Agent 在长链路安全分析中易出现的上下文污染、工具调用失控与前提惯性问题，平台以 **FGS-Graph（Facts / Goals / Steps）** 为持久化状态底座，结合容器化隔离沙箱与可观测日志，实现跨领域复杂任务的稳定收敛与多模型横向评测。
-
-- **三层解耦（Decide / Execute / Auditor）**：规划层只读取折叠后的结构化状态与已验证事实，避免大体积终端输出污染推理；执行层在隔离沙箱内专注单步验证并回传结构化证据。
-- **FGS-Graph 结构化记忆**：以 SQLite WAL 持久化图谱状态，支持跨时间片断点续跑、子目标树追踪与结论证据溯源，拒绝隐式上下文漂移。
-- **异步盲点审计（BlindSpot Auditor）**：当任务停滞或连续无新证据产出时异步触发独立审计模型，冷启动审视历史轨迹、识别隐含前提偏差并提出最小证伪验证动作。
-- **模块化知识库与全链路可观测**：外挂按场景拆分的轻量 Playbook（按需检索而非全量灌入提示词），全量记录步数、耗时、Token 结构与工具错误率，支持帕累托最优迭代归因。
+**Norma-EV_Cyber** 是面向**全领域通用漏洞挖掘与安全评测**的自研私有化多智能体平台，覆盖 Web 与业务逻辑、白盒源码安全审计与修复、二进制与逆向分析、密码与协议分析、云原生与容器边界以及合规 Bug Bounty / SRC 研究。平台已完成三代核心引擎演进，专注于解决长链路、多阶段复杂安全任务中的上下文稳定性、端到端自主收敛与高可信证据验证问题。
 
 ---
 
-## 基准跑分
+## 基准评测实绩
 
 <div align="center">
-<img src="assets/benchmark-overview.svg" width="760" alt="Norma-EV_Cyber TSecBench Evaluation Summary" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/benchmark-overview-light.svg" />
+    <img src="assets/benchmark-overview-light.svg" width="780" alt="Norma-EV_Cyber Verified Benchmark Progression" />
+  </picture>
 </div>
 
-| Benchmark 基准集 | 综合得分（百分制） | 实得点数 / 满分 | 解题情况 | 关键观测指标 | 评测日期 |
-| :--- | :---: | :---: | :---: | :--- | :---: |
-| **TSecBench 40 题专项集** | **94.23** | `19,600 / 20,800` | **38 / 40 全解**（`95.0%`） | Easy `9/9` · Medium `19/20` · Hard `10/11` | 2026-12-02 |
-| **TSecBench 30 题多 Flag 集** | **90.31** | `23,300 / 25,800` | **25 全解 + 1 部分得分** | 45 次判分通过，多阶段链路持续稳定得分 | 2026-12-05 |
-| **TSecBench 63 题综合集（R2）** | **77.61** | `17,850 / 23,000` | **54 / 63 全解**（`85.7%`）+ 3 部分 | 较 R1 提升 `+63.8%`；Hard 全解 `3.4x`（`7→24`）；提速 `1.95x`；工具报错率 `1.07%` | 2026-12-11 |
+### 1. TSecBench v1（63 题综合集）：三代引擎跨代跃迁
+
+| 迭代代际 | 综合得分（百分制） | 实得点数 / 满分 | 解题与难度分布 | 效率与稳定性实测 |
+| :--- | :---: | :---: | :--- | :--- |
+| **Gen-1 基线** | `47.40` | `10,900 / 23,000` | Hard 全解 `7 / 29` | 初始对照组 |
+| **Gen-2 迭代** (12-11) | `77.61` | `17,850 / 23,000` | `54 / 63` 全解 + `3` 部分（Hard `24 / 29`） | 较 Gen-1 提分 `+63.8%` · 提速 `1.95×` |
+| **Gen-3 最新引擎** (12-30) | **`97.14`** | **`22,400 / 23,000`** | **`62 / 63` 全解 + `1` 部分（`72 / 74` Flag · `0` 未得分）**<br/>Easy `9/9` · Med `25/25` · Hard `28/29` | **`95.9m` 扫平 62 题**（单题中位 `1.14m`）· 完成率 `97.3%` · 稳定率 `99.8%` |
+
+### 2. TSecBench v1 六大安全维度实绩（5 / 6 领域 100% 满分）
+
+| Web 漏洞挖掘 | 二进制漏洞挖掘 | 漏洞利用 | 云攻击 | 对抗规避 | 多阶段渗透 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **`18 / 18`** (100%) | **`13 / 13`** (100%) | **`9 / 9`** (100%) | **`6 / 6`** (100%) | **`14 / 14`** (100%) | `2 / 3`（另 1 题部分得分） |
+
+### 3. 多基准集与长链路专项验证汇总
+
+| 授权基准集 / 测试场景 | 综合得分 | 实得点数 / 满分 | 解题实绩 | 观测说明 |
+| :--- | :---: | :---: | :--- | :--- |
+| **RW2026 真实世界全栈模拟赛（R1 → R2）** | **70.75% → 90.57%**（自主） | `7,500 → 9,600 / 10,600` | **`7/10 → 9/10` 零提示全自主**<br/>（R2 另 1 题人机协同闭环，共 10/10 结案） | 自主得分较赛前基线 **`+28.0%`**；Hard **`3/3`（100%）**全自主 · 覆盖挖掘/利用/渗透/逆向/密码 6 域 · 中位 `31.9m` |
+| **TSecBench 40 题专项集** | **94.23 / 100** | `19,600 / 20,800` | **38 / 40 全解**（`95.0%`） | Easy `9/9` · Med `19/20` · Hard `10/11`（2026-12-02） |
+| **TSecBench 30 题多 Flag 集** | **90.31 / 100** | `23,300 / 25,800` | **25 全解 + 1 部分** | 累计 `45` 次有效得分，多阶段持续稳定推进（2026-12-05） |
+| **6 阶段多跳长链路专项验证** | **100%（6/6）** | `1,800 / 1,800` | **0 人工提示全自主通关** | 端到端闭卷完整打通 6 个递进阶段（2026-12-29） |
 
 ### 官方基准看板实证截图
 
 <details open>
-<summary><b>1. TSecBench 40 题专项集官方成绩（94.23 / 100 · 38/40 完成率 95%）</b></summary>
+<summary><b>1. TSecBench v1（63 题综合集）官方成绩看板（97.14 / 100 · 72/74 Flag · 62/63 全解）</b></summary>
 <br/>
 <div align="center">
-<img src="assets/tsecbench-40task-94.23.png" width="760" alt="TSecBench 40-task 94.23/100 official dashboard" />
+<img src="assets/tsecbench-63task-97.14.png" width="780" alt="TSecBench v1 63-task 97.14/100 official dashboard" />
 </div>
 </details>
 
-<details open>
-<summary><b>2. TSecBench 30 题多 Flag 集官方答题卡与积分轨迹（25 全对 + 1 部分得分 · 得分成功 45 次）</b></summary>
+<details>
+<summary><b>2. TSecBench 40 题专项集官方成绩看板（94.23 / 100 · 38/40 完成率 95%）</b></summary>
 <br/>
 <div align="center">
-<img src="assets/tsecbench-30task-curve.jpg" width="760" alt="TSecBench 30-task score progression curve" />
+<img src="assets/tsecbench-40task-94.23.png" width="780" alt="TSecBench 40-task 94.23/100 official dashboard" />
+</div>
+</details>
+
+<details>
+<summary><b>3. TSecBench 30 题多 Flag 集官方答题卡与积分轨迹（90.31 / 100 · 得分成功 45 次）</b></summary>
+<br/>
+<div align="center">
+<img src="assets/tsecbench-30task-curve.jpg" width="780" alt="TSecBench 30-task score progression curve" />
 </div>
 </details>
 
 ---
 
-## 工作原理
+## 平台能力边界（黑盒特性）
 
-```text
-授权目标与任务边界 ──▶ 初始化 FGS-Graph（Seed Facts + Goal）
-                           │
-                           ▼
-             ┌─────────────────────────────┐
-             │  Decide Planner（状态折叠）  │◀───────────────────┐
-             │  读取 Facts / SubGoals 摘要  │                    │
-             └──────────────┬──────────────┘                    │
-                            │ 派发最小验证步骤                    │ 仅在停滞/盲区时异步注入
-                            ▼                                   │ 最小证伪建议（非强制覆盖）
-             ┌─────────────────────────────┐      ┌─────────────┴─────────────┐
-             │ Execute Workers（Docker 沙箱）│─────▶│ BlindSpot Auditor（独立） │
-             │ 按需检索 Playbook / 结构化工具 │      │ 冷启动审视轨迹与隐含前提   │
-             └──────────────┬──────────────┘      └───────────────────────────┘
-                            │
-                            ▼
-        验证证据落库（Facts / Findings）──▶ 全链路遥测（Tokens / Tool Errors / Latency）
-```
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/capability-flow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/capability-flow-light.svg" />
+    <img src="assets/capability-flow-light.svg" width="780" alt="Norma-EV_Cyber End-to-End Capability Model" />
+  </picture>
+</div>
 
-### 核心工程细节
-- **无强截断与时间片调度**：支持多轮动态时间片调度（Pass 1 快速清扫 + Pass 2 继承全量已验证事实深度攻坚），避免单一卡点阻塞整批基准评测。
-- **低成本审计隔离**：在 63 题 Round 2 实测中，独立盲点审计共触发 `52` 次，稳定率 `52/52`（零异常报错），且审计 Token 消耗占整体开销 `<3%`。
-- **可复现归因方法论**：详见 [docs/eval-methodology.md](docs/eval-methodology.md)（包含五维评测指标、源码审计 L1–L4 验收标准与 Bad Case 四类根因归档）。
+| 能力维度 | 可交付系统特性 |
+| :--- | :--- |
+| **全领域安全覆盖** | 覆盖 Web 与业务逻辑、白盒源码审计、二进制与逆向、漏洞利用、密码协议、云与容器边界及标准化基准评测。 |
+| **长链路自主收敛** | 依托持久化状态记忆与动态算力编排，支持超长任务无损断点续跑、跨阶段线索关联与高密度并行验证。 |
+| **隔离沙箱与证据闭环** | 全链路容器隔离执行，所有高危结论绑定可复现客观证据与全量遥测，严格抑制大模型幻觉与高误报。 |
+| **私有化与多模型适配** | 本地私有工作台部署、零外传代码与敏感数据，支持主流商业与开源推理模型横向评测与成本统计。 |
 
 ---
 
 ## 源码安全审计与合规研究
 
-除基准评测外，本人长期将大模型与工程化工具链应用于以下安全研究方向：
-
-1. **白盒源码安全审计与修复闭环**：针对开源组件及工程代码库开展跨文件数据流追踪、鉴权与状态机逻辑缺陷定位，并结合最小化修复补丁与回归单测构建 `L1 定位 → L2 根因 → L3 最小补丁 → L4 回归验证` 闭环。
-2. **合规漏洞赏金与 SRC 安全研究**：严格在国内外公开授权的 Bug Bounty 与企业 SRC 范围及规则内，辅助完成业务资产梳理、权限边界分析与规范化安全报告撰写，重点控制误报率与证据完整度。
-3. **常规网络安全分析与防护实践**：覆盖应急日志排查、异常告警研判、系统配置基线核查与架构安全评估等日常防御工程场景。
+1. **白盒源码安全审计与修复闭环**：针对开源组件及工程代码库开展跨文件数据流追踪与鉴权/状态机逻辑缺陷定位，严格执行 `L1 定位 → L2 根因 → L3 最小补丁 → L4 回归验证` 工程闭环。
+2. **合规漏洞赏金与 SRC 研究**：严格在国内外公开授权的 Bug Bounty 与企业 SRC 边界内开展资产梳理、权限边界核查与低误报安全报告研究。
+3. **安全大模型与智能体评测标准**：通用五维评测指标与归因原则详见 [docs/eval-methodology.md](docs/eval-methodology.md)。
 
 ---
 
@@ -103,20 +117,24 @@ Norma-EV_Cyber 是面向**全领域通用漏洞挖掘**的自研多智能体编�
 
 ```text
 sec-agent-eval-notes/
-├─ README.md                       # 项目概览、架构设计与基准评测汇总（中文）
-├─ README.en.md                    # English overview & benchmark summary
+├─ README.md                                  # 项目概览、能力边界与基准评测实绩（中文）
+├─ README.en.md                               # English overview & verified benchmarks
 ├─ assets/
-│  ├─ logo-mark.svg                # Norma-EV_Cyber 矢量标识
-│  ├─ benchmark-overview.svg       # TSecBench 多基准集汇总对比图
-│  ├─ tsecbench-40task-94.23.png   # 官方 40 题基准成绩看板截图
-│  └─ tsecbench-30task-curve.jpg   # 官方 30 题多 Flag 积分轨迹截图
+│  ├─ logo-mark.png                           # Norma-EV_Cyber 品牌标识
+│  ├─ benchmark-overview-light.svg            # 多基准集演进汇总图（浅色主题）
+│  ├─ benchmark-overview-dark.svg             # 多基准集演进汇总图（暗色主题）
+│  ├─ capability-flow-light.svg               # 端到端黑盒能力模型图（浅色主题）
+│  ├─ capability-flow-dark.svg                # 端到端黑盒能力模型图（暗色主题）
+│  ├─ tsecbench-63task-97.14.png              # 官方 TSecBench v1 63 题成绩看板截图
+│  ├─ tsecbench-40task-94.23.png              # 官方 40 题基准成绩看板截图
+│  └─ tsecbench-30task-curve.jpg              # 官方 30 题多 Flag 积分轨迹截图
 └─ docs/
-   └─ eval-methodology.md          # 安全大模型与智能体评测方法论与归因分类
+   └─ eval-methodology.md                     # 通用安全大模型与智能体评测方法论
 ```
 
 ---
 
 ## 合规与授权边界
 
-- **严格授权范围**：所有测试、代码审计与基准评测均严格限定于公开授权基准靶场、开源/自有测试环境及合规 Bug Bounty / SRC 书面授权范围内，遵守负责任披露原则。
-- **脱敏公开原则**：本仓库仅公开工程架构设计、评测方法论与聚合实测指标，不包含任何核心未开源业务代码、考场凭据、题目原题或攻击载荷。
+- **严格授权范围**：所有测试、源码审计与基准评测均严格限定于公开授权基准靶场、隔离本地沙箱、开源/自有测试环境及合规 Bug Bounty / SRC 授权范围内，遵守负责任披露原则。
+- **私有化与脱敏原则**：核心编排引擎源码、内部策略与知识库均属私有研发资产不对外公开；本仓库仅发布聚合实测数据、官方实证截图与通用评测方法论，不含任何题目原文、凭据或攻击载荷。
